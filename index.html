@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مروان &amp; سما | ملخص سنتنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140810;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --border-soft: rgba(255, 192, 203, 0.22);
+      --rose: #ff5c8a;
+      --rose-soft: #ff99b8;
+      --gold: #f5d0a9;
+      --text-main: #fff5f8;
+      --text-muted: #d9b8c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at top right, #3a1226 0%, #140810 55%, #0c0409 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .bg-phrases { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-phrase {
+      position: absolute;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.2rem, 2.8vw, 2.2rem);
+      color: rgba(255, 153, 184, 0.09);
+      white-space: nowrap;
+      user-select: none;
+      animation: floatPhrase 18s linear infinite;
+    }
+    @keyframes floatPhrase {
+      0% { transform: translateY(105vh) rotate(-4deg); opacity: 0; }
+      10%, 90% { opacity: 1; }
+      100% { transform: translateY(-15vh) rotate(4deg); opacity: 0; }
+    }
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #2d0d1d 0%, #12060d 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #lock-screen.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lock-heart { font-size: 3rem; display: inline-block; animation: heartbeat 1.6s infinite; margin-bottom: 10px; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+    .lock-card h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; color: var(--rose-soft); }
+    .lock-card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px; }
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1.25rem;
+      text-align: center;
+      letter-spacing: 6px;
+      font-family: "Cairo", sans-serif;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      margin-bottom: 14px;
+    }
+    .pass-input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.2); }
+    .unlock-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff5c8a, #d6336c);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: "Cairo", sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 24px rgba(255, 92, 138, 0.35);
+    }
+    .unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(255, 92, 138, 0.45); }
+    .error-msg { margin-top: 12px; min-height: 22px; font-size: 0.9rem; color: #ff99b8; }
+    .shake { animation: shake 0.45s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .heart-burst {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 10000;
+      animation: burstUp 1.6s ease-out forwards;
+    }
+    @keyframes burstUp {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; }
+    }
+    .container { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 40px 18px 80px; }
+    header.hero { text-align: center; padding: 50px 16px 38px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 92, 138, 0.16);
+      border: 1px solid var(--border-soft);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #fff5f8, #ff99b8, #f5d0a9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero p { max-width: 600px; margin: 0 auto; color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; }
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 34px auto 50px;
+      max-width: 680px;
+    }
+    .counter-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+    .counter-num { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; color: var(--rose-soft); line-height: 1.1; }
+    .counter-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
+    .section-title { text-align: center; font-size: 1.7rem; font-weight: 800; color: var(--gold); margin: 48px 0 24px; }
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 22px; }
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 20px;
+      align-items: center;
+    }
+    .timeline-date { font-size: 0.88rem; color: var(--rose-soft); font-weight: 700; margin-bottom: 6px; }
+    .timeline-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
+    .timeline-card p { font-size: 0.96rem; color: var(--text-muted); line-height: 1.8; }
+    .photo-slot {
+      width: 100%;
+      height: 150px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(255, 153, 184, 0.45);
+      background: rgba(255, 92, 138, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--rose-soft);
+      font-size: 0.8rem;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      padding: 8px;
+      transition: background 0.3s;
+    }
+    .photo-slot:hover { background: rgba(255, 92, 138, 0.16); }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .photo-slot input { display: none; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .flip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+    .flip-card:hover { transform: translateY(-4px); border-color: var(--rose); background: rgba(255, 92, 138, 0.1); }
+    .flip-card .card-emoji { font-size: 1.9rem; margin-bottom: 10px; }
+    .flip-card .card-title { font-weight: 700; color: #fff; font-size: 1.05rem; }
+    .flip-card .card-secret { display: none; color: var(--rose-soft); font-size: 0.96rem; line-height: 1.7; }
+    .flip-card.revealed .card-front { display: none; }
+    .flip-card.revealed .card-secret { display: block; }
+    .letter-box {
+      margin-top: 50px;
+      background: linear-gradient(145deg, rgba(255, 92, 138, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 192, 203, 0.35);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+    .letter-box h2 { font-family: "Amiri", serif; font-size: 2rem; color: var(--gold); margin-bottom: 16px; }
+    .letter-box p { font-size: 1.05rem; line-height: 2; color: #ffeef3; max-width: 680px; margin: 0 auto 18px; }
+    .signature { font-family: "Amiri", serif; font-size: 1.5rem; color: var(--rose-soft); margin-top: 12px; }
+    footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-card { grid-template-columns: 1fr; }
+      .photo-slot { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-phrases" id="bgPhrases"></div>
+  <div id="lock-screen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-heart">💖</div>
+      <h1>المكان ده ليكي يا سما</h1>
+      <p>اكتبي الباسورد عشان تفتحي ملخص سنتنا سوا</p>
+      <input type="password" id="passwordInput" class="pass-input" inputmode="numeric" placeholder="••••••" maxlength="6">
+      <button class="unlock-btn" onclick="checkPassword()">افتحي يا سمسم ✨</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+  </div>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">من 11 / 2 / 2025 ولآخر العمر 💕</div>
+      <h1>مروان &amp; سما<br>ملخص سنتنا</h1>
+      <p>سنة عدّت علينا بحلوها ومرها، فيها ضحك وذكريات ومرتين بعدنا فيهم بس قلوبنا كانت دايماً بترجع لبعض. النهاردة إحنا سوا، وبحبك أكتر من أي يوم فات.</p>
+    </header>
+    <section class="counter-grid" aria-label="عداد الأيام سوا">
+      <div class="counter-box"><div class="counter-num" id="days">0</div><div class="counter-label">يوم سوا</div></div>
+      <div class="counter-box"><div class="counter-num" id="hours">0</div><div class="counter-label">ساعة</div></div>
+      <div class="counter-box"><div class="counter-num" id="minutes">0</div><div class="counter-label">دقيقة</div></div>
+      <div class="counter-box"><div class="counter-num" id="seconds">0</div><div class="counter-label">ثانية</div></div>
+    </section>
+    <h2 class="section-title">حكايتنا في محطات</h2>
+    <section class="timeline">
+      <article class="timeline-card">
+        <div>
+          <div class="timeline-date">11 / 2 / 2025</div>
+          <h3>بداية أجمل صدفة</h3>
+          <p>اليوم اللي بدأت فيه حكايتنا بجد، ومن ساعتها وإنتي بقيتي أحلى حاجة في يومي. من أول ضحكة وأول كلام وأنا عارف إنك مختلفة عن كل الناس.</p>
+        </div>
+        <label class="photo-slot">
+          <span>اضغطي لاختيار صورة<br>من جهازك 📸</span>
+          <input type="file" accept="image/*" onchange="previewImage(this)">
+        </label>
+      </article>
+      <article class="timeline-card">
+        <div>
+          <div class="timeline-date">أوقات الاختبار</div>
+          <h3>بعدنا مرتين... ورجعنا أقوى</h3>
+          <p>السنة دي مكنتش دايماً سهلة، بعدنا مرتين، وكل مرة كانت بتفكرنا قد إيه إحنا غاليين عند بعض، وإننا مش بنعرف نبعد بجد. رجعنا وإحنا فاهمين بعض أكتر ومتمسكين ببعض أكتر.</p>
+        </div>
+        <label class="photo-slot">
+          <span>اضغطي لاختيار صورة<br>من جهازك 📸</span>
+          <input type="file" accept="image/*" onchange="previewImage(this)">
+        </label>
+      </article>
+      <article class="timeline-card">
+        <div>
+          <div class="timeline-date">دلوقتي</div>
+          <h3>لسه بنحب بعض 💕</h3>
+          <p>بعد كل حاجة عدت، إحنا لسه هنا سوا. بحب ضحكتك، بحب كلامك، بحب إنك بنوتي وأغلى إنسانة في حياتي يا سمسم.</p>
+        </div>
+        <label class="photo-slot">
+          <span>اضغطي لاختيار صورة<br>من جهازك 📸</span>
+          <input type="file" accept="image/*" onchange="previewImage(this)">
+        </label>
+      </article>
+    </section>
+    <h2 class="section-title">اضغطي على كل كارت 💌</h2>
+    <section class="cards-grid">
+      <div class="flip-card" onclick="this.classList.toggle('revealed')">
+        <div class="card-front"><div class="card-emoji">🌸</div><div class="card-title">أنتي مين بالنسبة لي؟</div></div>
+        <div class="card-secret">أنتي بنوتي، وحبيبتي، وضحكتي الحلوة اللي بتهون عليا أي يوم صعب.</div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('revealed')">
+        <div class="card-front"><div class="card-emoji">✨</div><div class="card-title">أكتر حاجة بحبها فيكي</div></div>
+        <div class="card-secret">قلبك الطيب، وحنيتك، والطريقة اللي بتخلي بيها الدنيا أهدى وأجمل.</div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('revealed')">
+        <div class="card-front"><div class="card-emoji">♾️</div><div class="card-title">وعدي ليكي</div></div>
+        <div class="card-secret">إني أفضل دايماً سندك وأحافظ عليكي، مهما عدينا بأيام صعبة نفضل سوا.</div>
+      </div>
+    </section>
+    <section class="letter-box">
+      <h2>رسالة ليكي يا سمسم</h2>
+      <p>كل سنة وإحنا سوا يا روح قلبي. حبيت أعملك الصفحة الصغيرة دي عشان تكون ذكرى بينا دايماً، وتفكرك إني بحبك أوي حتى لما بنزعل من بعض، وإني فخور إنك معايا. يا رب سنين كتير جاية نفضل فيها بنضحك ونكبر سوا.</p>
+      <div class="signature">بحبك أوي يا بنوتي — مروان ❤️</div>
+    </section>
+    <footer>صُنع بكل حب لـ سما • 2025 - 2026</footer>
+  </main>
+  <script>
+    const phrases = ["بحبك يا سمسم", "انتي بنوتي", "كل سنة وانتي معايا", "بحبك أوي يا سما", "11/2/2025", "أحلى صدفة في حياتي", "روحي وقلبي"];
+    const bgContainer = document.getElementById("bgPhrases");
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "bg-phrase";
+      el.textContent = phrases[i % phrases.length];
+      el.style.left = (Math.random() * 88) + "%";
+      el.style.animationDuration = (14 + Math.random() * 14) + "s";
+      el.style.animationDelay = (-Math.random() * 18) + "s";
+      el.style.fontSize = (1.1 + Math.random() * 1.1) + "rem";
+      bgContainer.appendChild(el);
+    }
+    const CORRECT_PASS = "112201";
+    const passInput = document.getElementById("passwordInput");
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lockCard");
+    const errorMsg = document.getElementById("errorMsg");
+    passInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") checkPassword();
+    });
+    function checkPassword() {
+      if (passInput.value.trim() === CORRECT_PASS) {
+        errorMsg.textContent = "";
+        burstHearts();
+        lockScreen.classList.add("unlocked");
+      } else {
+        errorMsg.textContent = "جربي تاني يا روحي 💕";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passInput.value = "";
+        passInput.focus();
+      }
+    }
+    function burstHearts() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const icons = ["💖", "💕", "💗", "✨", "❤️"];
+      for (let i = 0; i < 24; i++) {
+        const h = document.createElement("div");
+        h.className = "heart-burst";
+        h.textContent = icons[i % icons.length];
+        h.style.left = cx + "px";
+        h.style.top = cy + "px";
+        const angle = (Math.PI * 2 * i) / 24;
+        const dist = 120 + Math.random() * 180;
+        h.style.setProperty("--dx", (Math.cos(angle) * dist) + "px");
+        h.style.setProperty("--dy", (Math.sin(angle) * dist) + "px");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1700);
+      }
+    }
+    const startDate = new Date("2025-02-11T00:00:00");
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((now - startDate) / 1000));
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+    function previewImage(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const slot = input.parentElement;
+        let img = slot.querySelector("img");
+        if (!img) {
+          img = document.createElement("img");
+          slot.appendChild(img);
+        }
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
